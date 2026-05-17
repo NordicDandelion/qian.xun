@@ -1,0 +1,19 @@
+{{ define "main" }}
+    <div class="main-content">
+        <div class="home-content">
+            <h1>Archive</h1>
+            <div class="divider"></div>
+            
+            {{ range where .Site.RegularPages "Type" "posts" | sort "Date" "desc" }}
+            <div style="margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #f5f5f5;">
+                <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                    <h2 style="font-size: 16px; font-weight: bold; margin: 0;">
+                        <a href="{{ .Permalink }}" style="color: #663399; text-decoration: none;">{{ .Title }}</a>
+                    </h2>
+                    <p style="font-size: 14px; color: #666; margin: 0;">{{ .Date.Format "2006-01-02" }}</p>
+                </div>
+            </div>
+            {{ end }}
+        </div>
+    </div>
+{{ end }}

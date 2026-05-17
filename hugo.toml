@@ -1,0 +1,11 @@
+baseURL = "http://localhost:1315/"
+languageCode = "zh-cn"
+title = "Acade"
+
+
+[markup.goldmark.renderer]
+unsafe = true
+
+[params]
+author = "ffkkaq"
+

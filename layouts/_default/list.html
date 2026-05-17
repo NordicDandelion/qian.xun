@@ -1,0 +1,37 @@
+{{ define "main" }}
+    <div class="main-content">
+        <div class="content-container">
+            <h1>{{ if eq .Section "posts" }}Archive{{ else }}{{ .Title }}{{ end }}</h1>
+            <div class="divider"></div>
+            
+            {{ if eq .Section "posts" }}
+                {{ $pages := where .Site.RegularPages "Type" "posts" }}
+                {{ $sortedPages := sort $pages "Date" "desc" }}
+                {{ range $sortedPages.GroupByDate "2006" }}
+                <div>
+                    <h2 class="year-title">{{ .Key }}</h2>
+                    <div class="post-list">
+                        {{ range .Pages }}
+                        <div class="post-item">
+                            <span class="post-date">{{ .Date.Format "2006-01-02" }}</span>
+                            <span class="post-title">
+                                <a href="{{ .Permalink }}">{{ .Title }}</a>
+                            </span>
+                        </div>
+                        {{ end }}
+                    </div>
+                </div>
+                {{ end }}
+            {{ else }}
+                {{ range .Data.Pages.ByDate.Reverse }}
+                <div class="post-item">
+                    <h3 class="post-title">
+                        <a href="{{ .Permalink }}">{{ .Title }}</a>
+                    </h3>
+                    <p class="post-date">{{ .Date.Format "2006-01-02" }}</p>
+                </div>
+                {{ end }}
+            {{ end }}
+        </div>
+    </div>
+{{ end }}
